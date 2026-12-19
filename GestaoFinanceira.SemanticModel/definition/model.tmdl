@@ -1,0 +1,37 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FonteDados","CarregarCsv","Contas_Pagar","Classificações","Contas_Receber","Empresas","Movimento_Banco","Saldo Bancos","Contas_Receber_Pagamentos"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Contas_Pagar
+ref table DateTableTemplate_0cf97aa8-7f43-4c6a-8f21-cb2e942a5b3d
+ref table LocalDateTable_da88e271-60fe-4393-821f-3c253a2863d1
+ref table Classificações
+ref table Contas_Receber
+ref table LocalDateTable_700d83be-fdb7-43c6-89b4-eae4d253f5c6
+ref table Calendário
+ref table Empresas
+ref table Movimento_Banco
+ref table 'Saldo Bancos'
+ref table 'Medidas de Cartões'
+ref table 'Medidas Fopag'
+ref table 'Medidas Equipamentos'
+ref table 'Medidas Lucro'
+ref table 'Medidas Saldo Banco'
+ref table 'Medidas de Saídas'
+ref table Contas_Receber_Pagamentos
+ref table LocalDateTable_f6aa0294-3be8-4a47-af22-32ec08d30400
+ref table LocalDateTable_dfa95946-1194-4e68-b42c-df58087b8ea5
+ref table LocalDateTable_f0b3a77a-b6df-4955-82a0-62da0ed47e24
+
+ref cultureInfo pt-BR
+

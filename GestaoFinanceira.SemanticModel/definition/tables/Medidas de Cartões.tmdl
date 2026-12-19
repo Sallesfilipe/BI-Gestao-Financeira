@@ -1,0 +1,329 @@
+table 'Medidas de Cartões'
+	lineageTag: 3e7b1c01-eaaa-4741-abfb-48ddb925518d
+
+	measure CartaoSaldoBetaApliPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BETA INVEST APLICAÇÃO PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1 &&
+			        'Saldo Bancos'[MES] = MONTH(TODAY()) &&
+			        'Saldo Bancos'[ANO] = YEAR(TODAY())
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 8a00708e-a406-423a-a326-3cca41014d70
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoSaldoAlfaApliPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA APLICAÇÃO PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1 &&
+			        'Saldo Bancos'[MES] = MONTH(TODAY()) &&
+			        'Saldo Bancos'[ANO] = YEAR(TODAY())
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 33ca7fff-5d17-4831-ace3-2e22c3942d2f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoSaldoAlfaMova = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        'Saldo Bancos'[NOME_BANCO] = "BANCO ALFA MOVA" &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 2 &&
+			        'Saldo Bancos'[MES] = MONTH(TODAY()) &&
+			        'Saldo Bancos'[ANO] = YEAR(TODAY())
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 0dbc51e2-d7d9-49e4-97fb-2417f838d6d7
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoSaldoAlfaVerta = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA VERTA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 3 &&
+			        'Saldo Bancos'[MES] = MONTH(TODAY()) &&
+			        'Saldo Bancos'[ANO] = YEAR(TODAY())
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 8a32b67d-247b-49a0-8008-720859a70ba6
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoSaldoAlfaPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1 &&
+			        'Saldo Bancos'[MES] = MONTH(TODAY()) &&
+			        'Saldo Bancos'[ANO] = YEAR(TODAY())
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: b990105b-503b-4597-9670-846647e54880
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoContasReceberMova =
+			
+			IF([TotalAtualRecebidoMova2]=BLANK(),"--",[TotalAtualRecebidoMova2])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 3f455596-f49d-4229-a378-f23a4282b898
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoSaidasTotaisMova =
+			
+			IF([SaidasTotaisMova]=BLANK(),"--",[SaidasTotaisMova])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: c529f675-1853-40ef-ae8d-c4c8a7ca87c0
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoTotalCustosMova =
+			
+			IF([TotalAtualCustosMova]=BLANK(),"--",[TotalAtualCustosMova])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 38ab1793-2eb2-4d59-819f-c448b1e275cf
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoTotalCustosFixos =
+			
+			IF([TotalAtualCustoFixo]=BLANK(),"--",[TotalAtualCustoFixo])
+		lineageTag: 456f4910-93c4-4064-9f48-2686db339aa6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CartaoTotalCustosVariaveis =
+			
+			IF([TotalAtualCustoVariavel]=BLANK(),"--",[TotalAtualCustoVariavel])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 6cd001d0-af12-4bbf-b974-af870293e92a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoTotalDespesaFixa =
+			
+			IF([TotalAtualDespesasFixas]=BLANK(),"--",[TotalAtualDespesasFixas])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 4ba6b824-2915-4978-8bb0-e8f304d2a8ec
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoTotalDespesasMova =
+			
+			IF([TotalAtualDespesasMova]=BLANK(),"--",[TotalAtualDespesasMova])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 52ca0db3-88b7-4567-86bf-d4c4d186fc53
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoTotalDespesaVariaveis =
+			
+			IF([TotalAtualDespesaVariavel]=BLANK(),"--",[TotalAtualDespesaVariavel])
+		lineageTag: 4d819849-13e1-4f7b-90a3-1a4e598983e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CartaoTotalAportes =
+			
+			IF([TotalAportesPrisma]=BLANK(),"--",[TotalAportesPrisma])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5002dda0-d176-4c01-ad06-affcd1aae930
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoTotalEntradaAportes =
+			
+			IF([TotalEntradaAportes]=BLANK(),"--",[TotalEntradaAportes])
+		lineageTag: e437d379-4edd-43fb-8a0a-b9a131d8ab05
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SomaValorCartao =
+			
+			IF([SomaContasPagar]=BLANK(),"--",[SomaContasPagar])
+		lineageTag: 5150f366-9fd9-4749-8b80-913493a6752b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CartaoSaldoApliAlfaMova = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        'Saldo Bancos'[NOME_BANCO] = "APLICAÇÃO BANCO ALFA MOVA" &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 2 &&
+			        'Saldo Bancos'[MES] = MONTH(TODAY()) &&
+			        'Saldo Bancos'[ANO] = YEAR(TODAY())
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 0e0b5355-a2ac-416e-91f4-b4d1d78a0991
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoSaldosTotaisBanco = [CartaoSaldoBetaApliPrisma] + [CartaoSaldoAlfaApliPrisma] + [CartaoSaldoAlfaPrisma] + [CartaoSaldoAlfaMova] + [CartaoSaldoApliAlfaMova] + [CartaoSaldoAlfaVerta]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 831834e6-5b54-4d97-b53a-825540917028
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoAtualAquisicaoEquipamentos =
+			
+			IF([TotalAtualAquisicaoEquipamentosMova]=BLANK(),"--",[TotalAtualAquisicaoEquipamentosMova])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1159a448-e59f-4add-b6c7-6c535d2f4656
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoAtualCustoManutencao =
+			
+			IF([TotalAtualCustoManutencaoMova]=BLANK(),"--",[TotalAtualCustoManutencaoMova])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: daafee9c-cdb6-4de9-b9fd-420e99cdda1e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoContasReceber =
+			
+			IF([Recebido2]=BLANK(),"--",[Recebido2])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: ff982591-d787-4715-a081-857ab610b4a0
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoSaidasTotais =
+			
+			IF([SaidasTotaisAtual]=BLANK(),"--",[SaidasTotaisAtual])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 06d2b0d9-0971-4cfd-8377-e019e471193d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoTotalDespesas =
+			
+			IF([TotalAtualDespesas]=BLANK(),"--",[TotalAtualDespesas])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: ed310884-94b5-439e-8cd9-8d0d1af04c68
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoTotalCustos =
+			
+			IF([TotalAtualCustos]=BLANK(),"--",[TotalAtualCustos])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1c84f2ea-fedf-48c3-abfe-9e831c41e200
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoPrevisaoContasReceber =
+			
+			IF([TotalContasReceber]=BLANK(),"--",[TotalContasReceber])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: f0d73102-5f1f-4fad-8c81-5ba2fa334afb
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoPrevisaoSaidasTotais =
+			
+			IF([SaidasTotais]=BLANK(),"--",[SaidasTotais])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 3a78b64e-acf0-430a-9a5a-13419b6f39c3
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoPrevisaoTotalDespesas =
+			
+			IF([Total_Despesas]=BLANK(),"--",[Total_Despesas])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5b08229f-7a67-4929-b418-4b517e675cd4
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoPrevisaoTotalCustos =
+			
+			IF([Total_Custos]=BLANK(),"--",[Total_Custos])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: caee5ad3-a89f-44c4-90da-f1dd5b0c74c2
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoPrevisaoTotalDespesaFixa =
+			
+			IF([TotalDespesaFixa]=BLANK(),"--",[TotalDespesaFixa])
+		lineageTag: e4e28263-85a3-4111-a716-7cfd6921e983
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CartaoPrevisaoTotalDespesaVariavel =
+			
+			IF([TotalDespesasVariaveis]=BLANK(),"--",[TotalDespesasVariaveis])
+		lineageTag: e5f2e3ea-c1e5-48ed-a775-5837dc9c5e7f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CartaoPrevisaoTotalCustosFixos =
+			
+			IF([TotalCustoFixo]=BLANK(),"--",[TotalCustoFixo])
+		lineageTag: ef2930a3-a9bb-434a-915b-458635913564
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CartaoPrevisaoTotalCustoVariavel =
+			
+			IF([TotalCustoVariavel]=BLANK(),"--",[TotalCustoVariavel])
+		lineageTag: ee0e9b9f-194b-4192-82bc-639df3d36460
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 8c4588dd-bc88-4319-970b-a2fecb0dc74d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas de Cartões' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 89e0b3c6db6d42a6880654b8c0c5613e
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

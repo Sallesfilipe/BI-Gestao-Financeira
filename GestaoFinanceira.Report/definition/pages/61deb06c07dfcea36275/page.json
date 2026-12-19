@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "61deb06c07dfcea36275",
+  "displayName": "ROI e Breakeven",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "100D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "809d8461ee4ce8d6f4df",
+      "target": "22a9dde21b28d3186a54",
+      "type": "NoFilter"
+    },
+    {
+      "source": "809d8461ee4ce8d6f4df",
+      "target": "497e07ff7d226127226b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "809d8461ee4ce8d6f4df",
+      "target": "11016a1384ecc576376e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "809d8461ee4ce8d6f4df",
+      "target": "e2b4b6282318c15ac33c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "22a9dde21b28d3186a54",
+      "target": "809d8461ee4ce8d6f4df",
+      "type": "NoFilter"
+    },
+    {
+      "source": "22a9dde21b28d3186a54",
+      "target": "497e07ff7d226127226b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "22a9dde21b28d3186a54",
+      "target": "11016a1384ecc576376e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "22a9dde21b28d3186a54",
+      "target": "e2b4b6282318c15ac33c",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+table Contas_Receber_Pagamentos
+	lineageTag: 7373dae1-f901-4233-9cac-7a6831cc408c
+
+	measure TotalAtualRecebidoMova2 =
+			
+			CALCULATE(
+			    SUM('Contas_Receber_Pagamentos'[valor2]),
+			    FILTER(
+			        'Contas_Receber_Pagamentos',
+			        DATE(
+			        'Contas_Receber_Pagamentos'[Ano],
+			        'Contas_Receber_Pagamentos'[Mês],
+			        'Contas_Receber_Pagamentos'[Dia]
+			        ) <= TODAY() &&
+			    'Contas_Receber_Pagamentos'[IDEMPRESA] = 2
+			))
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: c447f476-205c-4055-8c7b-aabc9f783d86
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Dia
+		dataType: string
+		lineageTag: 615f8fab-b98b-4e33-af5f-192b3c8aab22
+		summarizeBy: none
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: 943fe05e-550b-4a12-803f-3505387647d0
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: string
+		lineageTag: 4a40cfb9-e15c-45fc-ae8b-efff80a4ab14
+		summarizeBy: none
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column id
+		dataType: double
+		lineageTag: 511aca25-b754-4e7f-8082-2de708bff9e9
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IDEMPRESA
+		dataType: double
+		lineageTag: 45caf8d7-a87a-422c-89a5-7a3db2ee2b1f
+		summarizeBy: sum
+		sourceColumn: IDEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EMISSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b05f3d0b-d935-469f-ab09-232ebe23fab9
+		summarizeBy: none
+		sourceColumn: EMISSAO
+
+		variation Variation
+			isDefault
+			relationship: 3a33351f-d90b-4213-8919-399cdae3979c
+			defaultHierarchy: LocalDateTable_f6aa0294-3be8-4a47-af22-32ec08d30400.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		lineageTag: 3b05193b-1f81-441e-9e9c-98b0f036544f
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VENCIMENTO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d1afe8c8-a87a-4815-81d8-1db0dd843cd6
+		summarizeBy: none
+		sourceColumn: VENCIMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDCLIENTE
+		dataType: double
+		lineageTag: c3fbc88b-40f7-4401-b6ed-a4e8b2c4fa38
+		summarizeBy: sum
+		sourceColumn: IDCLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESCRICAO
+		dataType: string
+		lineageTag: ed27dba9-9e0a-4660-ba36-716893408945
+		summarizeBy: none
+		sourceColumn: DESCRICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDCLASSIFICACAO
+		dataType: double
+		lineageTag: 7ae507d5-bb05-4276-a315-6bbb9a1fcdc4
+		summarizeBy: sum
+		sourceColumn: IDCLASSIFICACAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DOCUMENTO
+		dataType: double
+		lineageTag: af985b0d-6c04-4506-9493-95f7292c271e
+		summarizeBy: sum
+		sourceColumn: DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CANCELADA
+		dataType: string
+		lineageTag: f0ab29e4-acb6-42f0-aa5e-b913be2b2493
+		summarizeBy: none
+		sourceColumn: CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 659d251d-a25d-4d0d-9673-ec5bf4ad2593
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALDO
+		dataType: double
+		lineageTag: fa98efab-fac5-4602-944b-a75284ef9706
+		summarizeBy: sum
+		sourceColumn: SALDO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'data baixa'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b9382dcf-6f5e-40e5-9d57-0c75954c752e
+		summarizeBy: none
+		sourceColumn: data baixa
+
+		variation Variation
+			isDefault
+			relationship: a4324bf1-c225-4123-b2c4-a4d0a333b9ce
+			defaultHierarchy: LocalDateTable_dfa95946-1194-4e68-b42c-df58087b8ea5.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR2
+		dataType: double
+		lineageTag: 9d14b216-122d-404b-b1ef-13ec49e62c7c
+		summarizeBy: sum
+		sourceColumn: VALOR2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'nome mês'
+		dataType: string
+		lineageTag: 1e0bb657-20ee-4d89-a619-32da936d0889
+		summarizeBy: none
+		sourceColumn: nome mês
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeDoMesBaixa =
+			
+			VAR MesAbreviado = FORMAT('Contas_Receber_Pagamentos'[data baixa], "MMM")
+			RETURN UPPER(LEFT(MesAbreviado, 1)) & LOWER(MID(MesAbreviado, 2, LEN(MesAbreviado)))
+		lineageTag: fcb108c2-8d25-4e3d-8b49-2ce61e9c1007
+		summarizeBy: none
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Vencimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 54cb7e67-6482-4b96-bbf8-4ffb300f54fb
+		summarizeBy: sum
+		sourceColumn: Ano Vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Vencimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: fcdfa98c-0d33-44f9-a177-8f6bf9a1bc31
+		summarizeBy: sum
+		sourceColumn: Mês Vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Vencimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bc4038b-fcbf-497b-8033-1dd1ba384c5e
+		summarizeBy: sum
+		sourceColumn: Dia Vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column NomeDoMesVenc =
+			
+			VAR MesAbreviado = FORMAT('Contas_Receber_Pagamentos'[VENCIMENTO], "MMM")
+			RETURN UPPER(LEFT(MesAbreviado, 1)) & LOWER(MID(MesAbreviado, 2, LEN(MesAbreviado)))
+		lineageTag: 899d2424-61db-4d25-9566-a82cb7106b86
+		summarizeBy: none
+		sortByColumn: 'Mês Vencimento'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Contas_Receber_Pagamentos = m
+		mode: import
+		source =
+				let
+				    Fonte = CarregarCsv("Contas_Receber_Pagamentos", {{"id", type number}, {"IDEMPRESA", type number}, {"EMISSAO", type datetime}, {"VALOR", type number}, {"VENCIMENTO", type datetime}, {"IDCLIENTE", type number}, {"DESCRICAO", type text}, {"IDCLASSIFICACAO", type number}, {"DOCUMENTO", type number}, {"CANCELADA", type text}, {"Tipo", type text}, {"SALDO", type number}, {"data baixa", type datetime}, {"VALOR2", type number}}),
+				    #"Personalização Adicionada" = Table.AddColumn(Fonte, "Dia", each Date.Day([data baixa])),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "Mês", each Date.Month([data baixa])),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Personalização Adicionada1", "Ano", each Date.Year([data baixa])),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Personalização Adicionada2", "Nome Mês", each Date.Month([data baixa])),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Personalização Adicionada3",{"Nome Mês"}),
+				    #"Coluna Duplicada" = Table.DuplicateColumn(#"Colunas Removidas", "data baixa", "data baixa - Copiar"),
+				    #"Nome do Mês Extraído" = Table.TransformColumns(#"Coluna Duplicada", {{"data baixa - Copiar", each Date.MonthName(_), type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Nome do Mês Extraído",{{"data baixa - Copiar", "nome mês"}}),
+				    #"Ano Inserido" = Table.AddColumn(#"Colunas Renomeadas", "Ano.1", each Date.Year([VENCIMENTO]), Int64.Type),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Ano Inserido",{{"Ano.1", "Ano Vencimento"}}),
+				    #"Mês Inserido" = Table.AddColumn(#"Colunas Renomeadas1", "Mês.1", each Date.Month([VENCIMENTO]), Int64.Type),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Mês Inserido",{{"Mês.1", "Mês Vencimento"}}),
+				    #"Dia Inserido" = Table.AddColumn(#"Colunas Renomeadas2", "Dia.1", each Date.Day([VENCIMENTO]), Int64.Type),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Dia Inserido",{{"Dia.1", "Dia Vencimento"}})
+				in
+				    #"Colunas Renomeadas3"
+
+	annotation PBI_ResultType = Table
+

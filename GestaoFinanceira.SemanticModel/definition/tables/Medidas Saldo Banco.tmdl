@@ -1,0 +1,223 @@
+table 'Medidas Saldo Banco'
+	lineageTag: 78936c73-1b3e-410d-8425-6be2e2848bd9
+
+	measure TotalSaidaPrisma2 = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Saída" && 
+			        'Movimento_Banco'[IDEMPRESA] = "1"        
+			    )
+			)
+			```
+		lineageTag: 85ecd929-28d3-42b3-8edb-db1a5cbe99f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidaVerta = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Saída" && 
+			        CONTAINSSTRING('Movimento_Banco'[Banco], "BANCO ALFA VERTA") &&
+			        'Movimento_Banco'[IDEMPRESA] = "3"        
+			    )
+			)
+			```
+		lineageTag: 220168a7-a177-4558-9244-09fd2931d09d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidaMova = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Saída" && 
+			        CONTAINSSTRING('Movimento_Banco'[Banco], "BANCO ALFA MOVA") &&
+			        'Movimento_Banco'[IDEMPRESA] = "2"        
+			    )
+			)
+			```
+		lineageTag: 55f543e6-6912-4f6d-a02e-145c23f9d5c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidaPrisma = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Saída" && 
+			        CONTAINSSTRING('Movimento_Banco'[Banco], "BANCO ALFA PRISMA") &&
+			        'Movimento_Banco'[IDEMPRESA] = "1"        
+			    )
+			)
+			```
+		lineageTag: f38f3128-9f15-42d8-ac08-8434f71bd79b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidaBanco = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Saída"      
+			    )
+			)
+			```
+		lineageTag: 2350e75a-f07f-42be-b0f1-96a6e3a2f8c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidaAportes =
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        CONTAINSSTRING(Movimento_Banco[COMPLEMENTO_HISTORICO], "APORTE") &&
+			        'Movimento_Banco'[Tipo] = "Saída"
+			    )
+			)
+		lineageTag: d960afba-b9e3-452c-b7cc-aa10041fd7e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalEntradaVerta = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Entrada" && 
+			        CONTAINSSTRING('Movimento_Banco'[Banco], "BANCO ALFA VERTA") &&
+			        'Movimento_Banco'[IDEMPRESA] = "3"
+			    )
+			)
+			```
+		lineageTag: 39d5731b-d1b9-4329-ba14-e85137c34e11
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalEntradaApliPrisma = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Entrada" && 
+			        CONTAINSSTRING('Movimento_Banco'[Banco], "BANCO ALFA APLICAÇÃO PRISMA") &&
+			        'Movimento_Banco'[IDEMPRESA] = "1"
+			    )
+			)
+			```
+		lineageTag: 0fa4712f-1cb0-4cc1-bb3d-af0eae545e4e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalEntradaAportes =
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        CONTAINSSTRING(Movimento_Banco[COMPLEMENTO_HISTORICO], "APORTE") &&
+			        'Movimento_Banco'[Tipo] = "Entrada"
+			    )
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 50b116bd-0116-4e5e-a8c0-4c7b23fc21f4
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalEntradaBanco =
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Entrada"
+			    )
+			)
+		lineageTag: 10d3bfac-1a17-43ff-8a41-230bf8c7f6f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalEntradaMova = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Entrada" && 
+			        CONTAINSSTRING('Movimento_Banco'[Banco], "BANCO ALFA MOVA") &&
+			        'Movimento_Banco'[IDEMPRESA] = "2"
+			    )
+			)
+			```
+		lineageTag: 6f4a22a6-e98a-48ca-ab7b-d0fbe03b7ee6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalEntradaPrisma = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Entrada" && 
+			        CONTAINSSTRING('Movimento_Banco'[Banco], "BANCO ALFA PRISMA") &&
+			        'Movimento_Banco'[IDEMPRESA] = "1"
+			    )
+			)
+			```
+		lineageTag: 71831d40-2cdb-427b-ae9b-8c948294752c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalEntradaPrisma2 = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Entrada" && 
+			        'Movimento_Banco'[IDEMPRESA] = "1"
+			    )
+			)
+			```
+		lineageTag: 944c7469-1875-486f-998d-2df1c8543347
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SaldoDiarioMova = [TotalEntradaMova] - [TotalSaidaMova]
+		lineageTag: 189d08b1-f181-4131-b5b9-ec0d30ba8777
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		formatString: 0
+		lineageTag: 5527e03d-9d62-4739-9008-782ca47f8874
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Saldo Banco' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 3e57df428edd46e9b0dc984f7c123048
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

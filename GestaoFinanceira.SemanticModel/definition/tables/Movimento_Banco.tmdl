@@ -1,0 +1,189 @@
+table Movimento_Banco
+	lineageTag: 3d59930e-2966-40ed-af6f-03d637739dbe
+
+	measure 'Soma Valor Movimento' = SUM(Movimento_Banco[VALOR])
+		lineageTag: f44d39c3-64c3-4e71-bb5f-89654dcd6b75
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SomaValorMovimentoCartao =
+			
+			IF([Soma Valor Movimento]=BLANK(),"--",[Soma Valor Movimento])
+		lineageTag: a26a1728-77e4-4097-ae4b-0d14031cb2c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalDespesaVariavelAporte = ```
+			[TotalDespesasVariaveis] + [TotalSaidaAportes] 
+			```
+		lineageTag: 5538d90d-05ee-4471-8bb4-5a5d756a1f4c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalAportesPrisma =
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        CONTAINSSTRING(Movimento_Banco[COMPLEMENTO_HISTORICO], "APORTE") &&
+			        Movimento_Banco[IDEMPRESA] = "1" &&
+			        Movimento_Banco[Tipo] = "Saída"
+			    )
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 3fb0c6a1-e635-4020-9837-65ccf500cf81
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalSaidaApliPrisma = ```
+			
+			CALCULATE(
+			    SUM(Movimento_Banco[VALOR]),
+			    FILTER(
+			        Movimento_Banco,
+			        'Movimento_Banco'[Tipo] = "Saída" && 
+			        CONTAINSSTRING('Movimento_Banco'[Banco], "BANCO ALFA APLICAÇÃO PRISMA") &&
+			        'Movimento_Banco'[IDEMPRESA] = "1"        
+			    )
+			)
+			```
+		lineageTag: dad3a14f-6eb8-4d9a-9390-9397fab3eb2a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IDEMPRESA
+		dataType: string
+		lineageTag: 71549b1a-5530-40fc-b29b-7592cd699690
+		summarizeBy: none
+		sourceColumn: IDEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banco
+		dataType: string
+		lineageTag: b2136ac5-eebe-4418-8e47-88f7806561bc
+		summarizeBy: none
+		sourceColumn: Banco
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2b4fbf93-6a18-42d0-a6cb-760261bbd517
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'C.C.'
+		dataType: string
+		lineageTag: a715c751-304a-40fe-aa75-22044a224ae9
+		summarizeBy: none
+		sourceColumn: C.C.
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		lineageTag: 0f297ebc-14ed-4c7f-a7c4-72eac4adcec2
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Tipo
+		dataType: string
+		lineageTag: 1d1bf627-d513-49c5-8eb5-24381438b725
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPLEMENTO_HISTORICO
+		dataType: string
+		lineageTag: d48c9414-288c-4b8b-b37c-58f54b62b0da
+		summarizeBy: none
+		sourceColumn: COMPLEMENTO_HISTORICO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: bbc0fe6b-a177-4001-8d1b-a037c7ea10cc
+		summarizeBy: sum
+		sourceColumn: Dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: int64
+		formatString: 0
+		lineageTag: 4de16dfe-f848-406a-a150-f029f8a77c2d
+		summarizeBy: sum
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 7aee6d9d-3c30-4c63-8e27-1183d23f2e7e
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baixas
+		dataType: string
+		lineageTag: f79e88fd-22da-4e3e-a822-19157749143d
+		summarizeBy: none
+		sourceColumn: Baixas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês' = ```
+			SWITCH([Mês], 
+			    1, "Jan", 
+			    2, "Fev", 
+			    3, "Mar", 
+			    4, "Abr", 
+			    5, "Mai", 
+			    6, "Jun", 
+			    7, "Jul", 
+			    8, "Ago", 
+			    9, "Set", 
+			    10, "Out", 
+			    11, "Nov", 
+			    12, "Dez"
+			)
+			```
+		lineageTag: 19ace88e-4a60-4346-ab02-ffea93ede9ba
+		summarizeBy: none
+		sortByColumn: Mês
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Movimento_Banco = m
+		mode: import
+		source =
+				let
+				    Fonte = CarregarCsv("Movimento_Banco", {{"Banco", type text}, {"IDEMPRESA", type number}, {"Data", type datetime}, {"C.C.", type text}, {"VALOR", type number}, {"Tipo", type text}, {"COMPLEMENTO_HISTORICO", type text}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"IDEMPRESA", type text}, {"Data", type date}}),
+				    #"Dia Inserido" = Table.AddColumn(#"Tipo Alterado", "Dia", each Date.Day([Data]), Int64.Type),
+				    #"Mês Inserido" = Table.AddColumn(#"Dia Inserido", "Mês", each Date.Month([Data]), Int64.Type),
+				    #"Ano Inserido" = Table.AddColumn(#"Mês Inserido", "Ano", each Date.Year([Data]), Int64.Type),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Ano Inserido",{{"Data", type datetime}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado1", "Baixado", each if [Tipo] = "Saída" then "Pago" else if [Tipo] = "Entrada" then "Recebido" else null),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Coluna Condicional Adicionada",{{"Baixado", "Baixas"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_ResultType = Table
+

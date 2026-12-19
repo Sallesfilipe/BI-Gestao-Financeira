@@ -1,0 +1,405 @@
+table Contas_Receber
+	lineageTag: 3ff29942-8911-4ef8-bfdb-d943c7182a5d
+
+	measure TotalContasReceber = SUM(Contas_Receber[VALOR])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 9c6997d5-9a89-4331-9382-4610086388f3
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalEntradas = [TotalContasReceber] + [TotalEntradaAportes]
+		lineageTag: d57a7c6e-33d0-4d52-a868-cd2cbc276081
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalFaturamento = SUM(Contas_Receber[VALOR])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 6592e1b7-16f3-4280-b580-ff19b1df7f00
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure ReceitaAcumulada = ```
+			
+			CALCULATE(
+			    [TotalFaturamento], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 959f4ef5-4012-4322-9c0a-d31ab5c05516
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualContasReceber =
+			
+			CALCULATE(
+			    SUM('Contas_Receber'[Recebido]),
+			    FILTER(
+			        'Contas_Receber',
+			        DATE(
+			            'Contas_Receber'[Ano Vencimento],
+			            'Contas_Receber'[Mês Vencimento],
+			            'Contas_Receber'[Dia Vencimento]
+			        ) <= TODAY()
+			    )
+			)
+		formatString: 0
+		lineageTag: e958ef0e-5efb-49ed-b9e8-0a9a3d455b20
+
+	measure Recebido2 = SUMX('Contas_Receber', 'Contas_Receber'[VALOR] - 'Contas_Receber'[A Receber])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 036c9c7a-3b45-44eb-a64e-2421adc1de2a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualReceberMova =
+			
+			CALCULATE(
+			    SUM('Contas_Receber'[A Receber]),
+			    FILTER(
+			        'Contas_Receber',
+			        DATE(
+			        'Contas_Receber'[Ano Vencimento],
+			        'Contas_Receber'[Mês Vencimento],
+			        'Contas_Receber'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Receber'[IDEMPRESA] = 2
+			    ))
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: a74ac59e-bcb6-4e1e-abb6-39bbd86d718a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualRecebidoMova =
+			
+			CALCULATE(
+			    SUM('Contas_Receber'[Recebido]),
+			    FILTER(
+			        'Contas_Receber',
+			        DATE(
+			        'Contas_Receber'[Ano Vencimento],
+			        'Contas_Receber'[Mês Vencimento],
+			        'Contas_Receber'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Receber'[IDEMPRESA] = 2
+			    ))
+		formatString: 0
+		lineageTag: 84b26fd2-e049-4885-9b15-2b5dbeb5ecbf
+
+	measure TotalAtualReceitasMova =
+			
+			CALCULATE(
+			    SUM('Contas_Receber'[VALOR]),
+			    FILTER(
+			        'Contas_Receber_Pagamentos',
+			        DATE(
+			            'Contas_Receber_Pagamentos'[Ano],
+			            'Contas_Receber_Pagamentos'[Mês],
+			            'Contas_Receber_Pagamentos'[Dia]
+			        ) <= TODAY() &&
+			        'Contas_Receber_Pagamentos'[IDEMPRESA] = 2
+			    )
+			)
+		lineageTag: 8a3798ab-10c1-4a16-b7d5-39b71d9b2c52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalFaturamentoMova = [TotalAtualReceitasMova]
+		lineageTag: fd80b3cb-0a53-4838-aa58-e1f00d7c34c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ReceitaAcumuladaMova = ```
+			
+			CALCULATE(
+			    [TotalFaturamentoMova], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			```
+		lineageTag: 96ea8046-32c8-4448-a8f1-c8e0b67e3fde
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ReceitaAcumuladaAtual = ```
+			
+			CALCULATE(
+			    [TotalFaturamentoAtual], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: e2391e72-14d6-484c-855d-0968d68e0184
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualReceitas =
+			
+			CALCULATE(
+			    SUM('Contas_Receber'[VALOR]),
+			    FILTER(
+			        'Contas_Receber_Pagamentos',
+			        DATE(
+			            'Contas_Receber_Pagamentos'[Ano],
+			            'Contas_Receber_Pagamentos'[Mês],
+			            'Contas_Receber_Pagamentos'[Dia]
+			        ) <= TODAY()
+			    )
+			)
+		lineageTag: bb288253-b0ba-4cb6-80af-6d54d4bd9edf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalFaturamentoAtual = [Recebido2]
+		lineageTag: 6f0227ae-4760-4168-9a23-9efd05491ddd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IDEMPRESA
+		dataType: double
+		lineageTag: 1e83e609-10fb-40a4-8ab1-dcdea43ca857
+		summarizeBy: none
+		sourceColumn: IDEMPRESA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EMISSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 92ac9582-530a-40c6-abc5-2cb92b2a7307
+		summarizeBy: none
+		sourceColumn: EMISSAO
+
+		variation Variation
+			isDefault
+			relationship: 0bb7817c-7e96-4838-b37d-058087576f02
+			defaultHierarchy: LocalDateTable_700d83be-fdb7-43c6-89b4-eae4d253f5c6.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 751bfe7c-d7b5-47c4-943b-fbc7084e2761
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENCIMENTO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8c12c016-746d-4abc-8761-527bcbf837cb
+		summarizeBy: none
+		sourceColumn: VENCIMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDCLIENTE
+		dataType: double
+		lineageTag: 43ea40f2-6b16-4673-bea9-564ba4a9336e
+		summarizeBy: sum
+		sourceColumn: IDCLIENTE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESCRICAO
+		dataType: string
+		lineageTag: 1280bbb8-a0c5-4b66-8c26-319d626e3345
+		summarizeBy: none
+		sourceColumn: DESCRICAO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDCLASSIFICACAO
+		dataType: double
+		lineageTag: 6c67ea7f-d491-4ce7-8da5-02bbe7ea962e
+		summarizeBy: sum
+		sourceColumn: IDCLASSIFICACAO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DOCUMENTO
+		dataType: double
+		lineageTag: e1906850-92c2-460e-9e3e-ff0542a8c4d0
+		summarizeBy: sum
+		sourceColumn: DOCUMENTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CANCELADA
+		dataType: string
+		lineageTag: 2f4ccc60-6bcc-47d9-9e76-0559ffee27eb
+		summarizeBy: none
+		sourceColumn: CANCELADA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: b50a25ad-2cda-4d65-9674-665e4542cb7b
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Emissao'
+		dataType: int64
+		formatString: 0
+		lineageTag: 632325f6-975d-444b-9daa-4554458e7193
+		summarizeBy: sum
+		sourceColumn: Dia Emissao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Emissao'
+		dataType: int64
+		formatString: 0
+		lineageTag: e888c9e5-c65f-4e83-895f-108b2d8041a1
+		summarizeBy: sum
+		sourceColumn: Mês Emissao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Emissao'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cc73551-ea4f-4792-903f-bcb0aa17ed30
+		summarizeBy: sum
+		sourceColumn: Ano Emissao
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Vencimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 78925bc4-c4e8-45c6-b5ad-a8d622432638
+		summarizeBy: sum
+		sourceColumn: Dia Vencimento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Vencimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 35d98ee2-be54-47a7-bef3-8a12dd80ea2a
+		summarizeBy: sum
+		sourceColumn: Mês Vencimento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Vencimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2dcd6de1-57ff-4d13-ab0f-dd287fd0412e
+		summarizeBy: sum
+		sourceColumn: Ano Vencimento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'A Receber'
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 0f681468-879a-4d06-ad83-b74239bd70d2
+		summarizeBy: sum
+		sourceColumn: A Receber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Baixa
+		dataType: string
+		lineageTag: 3ba12a2d-e77b-4dac-8fa1-c65b84774fa6
+		summarizeBy: none
+		sourceColumn: Baixa
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recebido = 'Contas_Receber'[VALOR] - 'Contas_Receber'[A Receber]
+		dataType: int64
+		formatString: #,0.00
+		lineageTag: de14a85c-d6d4-4807-a9d5-6950877c5740
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	partition Contas_Receber = m
+		mode: import
+		source =
+				let
+				    Fonte = CarregarCsv("Contas_Receber", {{"IDEMPRESA", type number}, {"EMISSAO", type datetime}, {"VALOR", type number}, {"VENCIMENTO", type datetime}, {"IDCLIENTE", type number}, {"DESCRICAO", type text}, {"IDCLASSIFICACAO", type number}, {"DOCUMENTO", type number}, {"CANCELADA", type text}, {"Tipo", type text}, {"SALDO", type number}}),
+				    #"Dia Inserido" = Table.AddColumn(Fonte, "Dia Emissao", each Date.Day([EMISSAO]), Int64.Type),
+				    #"Mês Inserido" = Table.AddColumn(#"Dia Inserido", "Mês Emissao", each Date.Month([EMISSAO]), Int64.Type),
+				    #"Ano Inserido" = Table.AddColumn(#"Mês Inserido", "Ano Emissao", each Date.Year([EMISSAO]), Int64.Type),
+				    #"Dia Inserido1" = Table.AddColumn(#"Ano Inserido", "Dia Vencimento", each Date.Day([VENCIMENTO]), Int64.Type),
+				    #"Mês Inserido1" = Table.AddColumn(#"Dia Inserido1", "Mês Vencimento", each Date.Month([VENCIMENTO]), Int64.Type),
+				    #"Ano Inserido1" = Table.AddColumn(#"Mês Inserido1", "Ano Vencimento", each Date.Year([VENCIMENTO]), Int64.Type),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Ano Inserido1", "Baixa", each if [SALDO] = 0 then "Recebido" else "A Receber"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Coluna Condicional Adicionada",{{"Baixa", type text}}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado",{{"SALDO", "A Receber"}})
+				in
+				    #"Colunas Renomeadas"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

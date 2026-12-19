@@ -1,0 +1,26 @@
+expression FonteDados = "https://raw.githubusercontent.com/Sallesfilipe/BI-Gestao-Financeira/main/dados" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 20a4a9ff-cf33-4f30-bea6-4ad6a8fdd4aa
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navegação
+
+/// Lê um CSV da base fictícia (pasta local ou URL) e aplica os tipos das colunas.
+expression CarregarCsv =
+		(nome as text, tipos as list) as table =>
+		let
+		    Base = Text.TrimEnd(FonteDados, {"/", "\"}),
+		    Arquivo =
+		        if Text.StartsWith(Base, "http")
+		        then Web.Contents(Base & "/" & Uri.EscapeDataString(nome) & ".csv")
+		        else File.Contents(Base & "\" & nome & ".csv"),
+		    Origem = Csv.Document(Arquivo, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Cabecalho = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+		    Vazios = Table.ReplaceValue(Cabecalho, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabecalho)),
+		    Tipado = Table.TransformColumnTypes(Vazios, tipos, "en-US")
+		in
+		    Tipado
+	lineageTag: 1cef81d5-f489-4d45-8de5-4cb2b875cb6a
+
+	annotation PBI_ResultType = Function
+

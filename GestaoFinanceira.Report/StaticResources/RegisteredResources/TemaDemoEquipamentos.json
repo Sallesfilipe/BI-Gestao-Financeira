@@ -1,0 +1,26 @@
+{
+  "name": "Demo Equipamentos",
+  "dataColors": [
+    "#1F6F78",
+    "#163A45",
+    "#E8833A",
+    "#2BA39B",
+    "#F2B880",
+    "#5E8F8A",
+    "#2BA39B",
+    "#9C5A2B",
+    "#163A45",
+    "#7FA7A3",
+    "#C96A24",
+    "#4C8C93"
+  ],
+  "foreground": "#163A45",
+  "background": "#FFFFFF",
+  "tableAccent": "#1F6F78",
+  "good": "#2BA39B",
+  "neutral": "#F2B880",
+  "bad": "#E64444",
+  "maximum": "#1F6F78",
+  "center": "#F2B880",
+  "minimum": "#E8833A"
+}

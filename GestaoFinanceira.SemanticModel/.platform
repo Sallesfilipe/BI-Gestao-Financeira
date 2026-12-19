@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "GestaoFinanceira"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d9de4b16-8f54-410d-bb0f-285ab807de92"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "f93c335d483e2f0a6c0a",
+  "displayName": "Previsao ROI e Breakeven",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "100D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "11a23781c140d21f30af",
+      "target": "64bc53fe7b29b42bca2d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "11a23781c140d21f30af",
+      "target": "81d4733ffee10f406106",
+      "type": "NoFilter"
+    },
+    {
+      "source": "11a23781c140d21f30af",
+      "target": "596551f815fb800b062a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "11a23781c140d21f30af",
+      "target": "31aa629c5360be21aee5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "64bc53fe7b29b42bca2d",
+      "target": "11a23781c140d21f30af",
+      "type": "NoFilter"
+    },
+    {
+      "source": "64bc53fe7b29b42bca2d",
+      "target": "81d4733ffee10f406106",
+      "type": "NoFilter"
+    },
+    {
+      "source": "64bc53fe7b29b42bca2d",
+      "target": "596551f815fb800b062a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "64bc53fe7b29b42bca2d",
+      "target": "31aa629c5360be21aee5",
+      "type": "NoFilter"
+    }
+  ]
+}

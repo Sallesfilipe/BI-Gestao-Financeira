@@ -1,0 +1,153 @@
+table 'Medidas Equipamentos'
+	lineageTag: 0b920df4-7b7f-45e7-a8e9-d47713b78868
+
+	measure Total_Equipamentos =
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    CONTAINSSTRING('Classificações'[DESCRICAO], "AQUISIÇÃO EQUIPAMENTOS")
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 2fcd7e9b-c638-4965-a869-f8688a17dd81
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Total_Manutencao =
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    CONTAINSSTRING('Classificações'[DESCRICAO], "MANUTENÇÃO DE EQUIPAMENTOS")
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 96c55b85-1829-4645-ac26-852187a7d25a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure PercentualCompraEquipamento = DIVIDE([TotalAtualAquisicaoEquipamentos], 'Medidas de Saídas'[TotalAtualCustos], 0)
+		formatString: 0%;-0%;0%
+		lineageTag: 6b624426-e768-48a4-9615-e29cb1662d9e
+
+	measure PercentualCustoManutencao = DIVIDE([TotalAtualCustoManutencao], 'Medidas de Saídas'[TotalAtualCustos], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a93ead8d-208b-42d6-bb38-18801aa4e557
+
+	measure TotalAtualAquisicaoEquipamentosMova =
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        'Contas_Pagar'[IDEMPRESA] = 2 &&
+			        'Contas_Pagar'[IDCLASSIFICACAO] = "159")
+			    )
+		lineageTag: cc0313e2-9add-4975-881c-9a5892bf9a7b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalAtualAquisicaoEquipamentos =
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        'Contas_Pagar'[IDCLASSIFICACAO] = "159")
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: c62e9ad2-e774-4c49-9fbf-c9fefafecc8d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAquisicaoEquipamentos = ```
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    'Contas_Pagar'[IDCLASSIFICACAO] = "159" 
+			)
+			```
+		lineageTag: 647f1c0f-fa51-49b4-b633-38d65d409d2e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CartaoTotalEquipamentos =
+			
+			IF([TotalAtualAquisicaoEquipamentos]=BLANK(),"--",[TotalAtualAquisicaoEquipamentos])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 6fd86b5c-7e26-4827-98e1-9ed8457f1af9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoTotalManutencao =
+			
+			IF([TotalAtualCustoManutencao]=BLANK(),"--",[TotalAtualCustoManutencao])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 3aefb259-83c6-4782-a3a1-841c6d2cf735
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualCustoManutencaoMova =
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        ('Contas_Pagar'[IDEMPRESA] = 2 ||
+			        'Contas_Pagar'[IDEMPRESA] = 3) &&
+			        'Contas_Pagar'[IDCLASSIFICACAO] = "154")
+			    )
+		lineageTag: 0817ba5e-50f9-472d-aed7-3881d94101d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CartaoPrevisaoTotalEquipamentos =
+			
+			IF([TotalAquisicaoEquipamentos]=BLANK(),"--",[TotalAquisicaoEquipamentos])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 20cf4d6c-07ee-4b27-aa55-ad242efe3d2c
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoPrevisaoTotalManutencao =
+			
+			IF([TotalCustoManutencao]=BLANK(),"--",[TotalCustoManutencao])
+		lineageTag: 613062fe-a905-43f4-9a95-bbbc9e428cc7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PercentualPrevisaoCustoManutencao = DIVIDE([Total_Manutencao], [Total_Custos], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a0ef60f0-795f-442c-84f1-b3ceb2ba6778
+
+	measure PercentualPrevisaoCompraEquipamento = DIVIDE([Total_Equipamentos], [Total_Custos], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3805b7c1-19df-4e3e-ad2e-69e0f007611c
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 2e5fe235-f951-455e-aba3-b896eda8aa04
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Equipamentos' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = c44e562567614ac1afa0bd3611353316
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

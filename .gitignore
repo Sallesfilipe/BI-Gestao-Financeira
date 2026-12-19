@@ -1,0 +1,4 @@
+# Power BI: cache de dados e configurações locais (contêm dados e IDs do serviço)
+**/.pbi/
+*.pbix
+*.abf

@@ -1,0 +1,104 @@
+table 'Medidas Fopag'
+	lineageTag: e53ab4c9-d965-4748-ab24-46dc0c5149d9
+
+	measure Total_Fopag = ```
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    CONTAINSSTRING('Classificações'[DESCRICAO], "SALÁRIOS") 
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 6153639d-1643-455a-92a8-4cd89060fc1f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure PercentualGastoComFolha = DIVIDE([TotalAtualFopag], [Recebido2], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4b54b000-2173-4100-96ee-47821236a44e
+
+	measure CartaoTotalFopagMova =
+			
+			IF([TotalAtualFopagMova]=BLANK(),"--",[TotalAtualFopagMova])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 7befda8e-3516-4754-af33-05f3514595c3
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualFopag =
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        'Contas_Pagar'[IDCLASSIFICACAO] = "17")
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: c7ceba68-5c5a-4159-b02b-caade2eb7fbb
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualFopagMova = ```
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        'Contas_Pagar'[IDEMPRESA] = 2 &&
+			        'Contas_Pagar'[IDCLASSIFICACAO] = "17")
+			)
+			    
+			```
+		lineageTag: 7693844a-7924-4e19-8569-00abe1deb5eb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CartaoTotalFopag =
+			
+			IF([TotalAtualFopag]=BLANK(),"--",[TotalAtualFopag])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 560bc143-a9ec-45c3-bf4b-237ca9c715ce
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CartaoPrevisaoTotalFopag =
+			
+			IF([Total_Fopag]=BLANK(),"--",[Total_Fopag])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 483f3f20-cefc-4d04-b09e-c3346e0a756e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure PercentualPrevisaoGastoComFolha = DIVIDE([Total_Fopag], [TotalContasReceber], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cdfcea68-1772-4a7a-900d-a12de76ddb46
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: ec870e66-090f-4b44-9cf3-e907ec14a671
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Fopag' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 54353584b593416bb80880f8ae0fba1f
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

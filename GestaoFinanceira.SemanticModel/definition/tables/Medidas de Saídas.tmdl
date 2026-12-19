@@ -1,0 +1,419 @@
+table 'Medidas de Saídas'
+	lineageTag: 713c27e6-82d6-445c-bd56-5aab1be38d4e
+
+	measure DespesasAcumuladas = ```
+			
+			CALCULATE(
+			    [Total_Despesas], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			
+			```
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: bba8039e-3c5f-45d9-9d2a-99dda879ea65
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CustossAcumuladas = ```
+			
+			CALCULATE(
+			    [Total_Custos], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 9ff5487b-3eaa-4d4a-beb0-5062f2cdcfe1
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure SaidasAcumuladas = ```
+			
+			CALCULATE(
+			    [SomaContasPagar], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			
+			```
+		lineageTag: 57e2589f-bfdb-45c3-bc36-e1a77a37de46
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SaidasTotaisMova = [TotalAtualDespesasMova] + [TotalAtualCustosMova]
+		lineageTag: 38bc768e-5c5c-466f-b9fb-ff04fa959a03
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_Custos = ```
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO FIXO") || 
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIAVEL") ||
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIÁVEL")
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: c2d5f49b-cb00-4da2-b66a-446dfc4bc0a9
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure Total_Despesas =
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESAS") ||
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA")
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5a73d8af-0764-427b-bc37-d91550dfd158
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalCustoFixo =
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO FIXO")
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5cfd9c08-16e5-4d2d-8c9e-c1fd2b7e48eb
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalCustoVariavel =
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIAVEL") ||
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIÁVEL")
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: cdcfc18b-7f48-4493-bd3b-4487ca5b24be
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalDespesaFixa =
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESAS FIXAS") ||
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA FIXA")
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 22bb04c3-ad37-4196-944b-70e3258a1212
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalDespesaPrevReal = [Total_Despesas] + [TotalSaidaAportes]
+		lineageTag: 7e863052-6fb2-405e-b422-a8a849eb01a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalDespesasVariaveis =
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESAS VARIAVEIS") ||
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESAS VARIÁVEIS") ||
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA VARIÁVEL")   ||
+			    CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA VARIAVEL")
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: e24636b2-f723-47be-9272-3ab35e00556b
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualDespesas =
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        (CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESAS") ||
+			         CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA"))
+			    )
+			)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 136952e2-2bda-4b43-9c0a-97e7af4ece40
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualCustos = ```
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        (CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO FIXO") || 
+			        CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIAVEL") ||
+			        CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIÁVEL"))
+			    )
+			)
+			```
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 3eacf24e-8ec4-4044-96ae-3a815eaef202
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalCustoManutencao = ```
+			CALCULATE(
+			    SUM(Contas_Pagar[VALOR]),
+			    'Contas_Pagar'[IDCLASSIFICACAO] = "154" 
+			)
+			```
+		lineageTag: 9e2c34a0-2d90-4961-ab8c-845007d2e857
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalAtualCustoManutencao =
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        'Contas_Pagar'[IDCLASSIFICACAO] = "154")
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 7818462e-9cb2-460e-b4c0-8455506ce678
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualCustosMova = ```
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        'Contas_Pagar'[IDEMPRESA] = 2 &&
+			        (CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO FIXO") || 
+			        CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIAVEL") ||
+			        CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIÁVEL"))&&
+			         'Contas_Pagar'[Ano Vencimento] = YEAR(TODAY()))
+			    )
+			```
+		lineageTag: 39fedff2-b570-4e26-87fa-07561ff729c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalAtualDespesasMova =
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        'Contas_Pagar'[IDEMPRESA] = 2 &&
+			        (CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESAS") ||
+			         CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA")) &&
+			         'Contas_Pagar'[Ano Vencimento] = YEAR(TODAY()))
+			    )
+		lineageTag: 5de342c3-574f-46e3-a1b7-d0bce25732ba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SaidasTotais = [Total_Despesas] + [Total_Custos]
+		lineageTag: b7b5c1f7-dd85-481d-bf86-87c22f43e911
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SaidasAcumuladasMova = ```
+			
+			CALCULATE(
+			    [SaidasTotaisMova], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			```
+		lineageTag: a77ff49a-3b02-49a5-9cb2-9295713a56eb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SaidasTotaisAtual = [TotalAtualDespesas] + [TotalAtualCustos]
+		lineageTag: 67bf2b37-341d-482f-bff0-e691e1d87533
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalAtualDespesasFixas =
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        (CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA FIXA") ||
+			         CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA FIXAS"))
+			    )
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5b799157-4ab5-4afd-bab7-e53d2140c5d0
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualDespesaVariavel =
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			        'Contas_Pagar'[Ano Vencimento],
+			        'Contas_Pagar'[Mês Vencimento],
+			        'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        (CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA VARIAVEL") ||
+			         CONTAINSSTRING('Contas_Pagar'[Tipo], "DESPESA VARIÁVEL"))
+			    )
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 17253e06-1ede-4dec-8b57-637eb52692ae
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualCustoVariavel =
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			            'Contas_Pagar'[Ano Vencimento],
+			            'Contas_Pagar'[Mês Vencimento],
+			            'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        (
+			            CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIAVEL") ||
+			            CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIÁVEL")
+			        )
+			    )
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 784143a3-1ab5-459d-9a8c-7561ce7ef33a
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalAtualCustoFixo =
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			            'Contas_Pagar'[Ano Vencimento],
+			            'Contas_Pagar'[Mês Vencimento],
+			            'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO FIXO")
+			    )
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 2daf5656-86a1-41df-b3b7-a30600425b20
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure DespesasAcumuladasAtual = ```
+			
+			CALCULATE(
+			    [TotalAtualDespesas], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 4316c952-dc73-47bb-be52-dd95e430ee51
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure CustossAcumuladasAtuais = ```
+			
+			CALCULATE(
+			    [TotalAtualCustos], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 70de22ae-09cd-4f72-82e9-109343e68aee
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure SaidasAcumuladasAtuais = ```
+			
+			CALCULATE(
+			    [SaidasTotaisAtual], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date] <= MAX('Calendário'[Date])
+			    )
+			)
+			
+			```
+		lineageTag: f094bd52-d15a-4313-a342-ec369ef24819
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 4542aa7f-497d-4159-a4de-e582d5ee3c00
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas de Saídas' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 6cc6d0c7a40b407d8e306b6e0e82ff34
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

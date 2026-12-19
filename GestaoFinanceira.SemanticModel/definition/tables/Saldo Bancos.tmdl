@@ -1,0 +1,446 @@
+table 'Saldo Bancos'
+	lineageTag: f209dcb6-b8b7-4a79-96ed-854218d00b6d
+
+	measure SomaSaldoAnterior = SUM('Saldo Bancos'[Saldo Anterior])
+		lineageTag: 34150c04-1f2c-401d-be1c-57ec16d70f9a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SaldoAnteriorAcumulado = ```
+			
+			CALCULATE(
+			    [SomaSaldoAnterior], 
+			    FILTER(
+			        ALL('Calendário'), 
+			        'Calendário'[Date].[Dia] <= MAX('Calendário'[Date].[Dia])
+			    )
+			)
+			```
+		lineageTag: 9cdc6fb0-3aad-46e4-9e90-2c30c2c191e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAnteriorMova = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Anterior]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA MOVA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 2
+			    )
+			)
+			```
+		lineageTag: 1fc47f4a-e627-4790-9a8e-a9f3e187fc85
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAtualMova = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA MOVA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 2
+			    )
+			) 
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 73abc550-14af-428a-acb0-f9f2f49ba807
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalEntradasMova = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Entradas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA MOVA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 2
+			    )
+			)
+			```
+		lineageTag: 34685759-22ac-4e49-8721-89ec49bbf62d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidasMova = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saídas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA MOVA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 2
+			    )
+			)
+			```
+		lineageTag: 51225bb9-e8b7-4ab8-b9cb-52cbc6590131
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalEntradasPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Entradas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: 9e79b9ce-fdcd-4e64-b657-97988ccc0957
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidasPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saídas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: 52ee4ebf-c3d2-4935-86fb-66cdb35c1079
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAnteriorPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Anterior]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: 65a759e9-828c-428f-92bd-f0a60900269c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAtualPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: d3bfcd70-ca2a-4b9d-a6c0-c9e98da87475
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalEntradasApliPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Entradas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA APLICAÇÃO PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: 346dce2a-6c7c-4473-93ad-99dc382ffc9b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidasApliPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saídas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA APLICAÇÃO PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: 013a1c24-92c6-4089-9011-3ab0e8f2d120
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAnteriorApliPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Anterior]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA APLICAÇÃO PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: af2c2228-0cfe-499f-b62b-8a97d10b07bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAtualApliPrisma = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA APLICAÇÃO PRISMA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: ecb5d2ea-0d1e-4329-8fa2-7860623802ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalEntradasPrisma2 = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Entradas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: a4b45d38-5f5c-43b0-8242-75f9f71dbe8c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidasPrisma2 = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saídas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: bd804078-88be-4d03-8783-720a63969b94
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAtualPrismas = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 6885bc23-24ba-42e5-8872-5c767b147e3d
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalSaldoAnteriorPrisma2 = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Anterior]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 1
+			    )
+			)
+			```
+		lineageTag: 5d42a5ca-90e2-4419-a74b-4ae41d927e36
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAtualVerta = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA VERTA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 3
+			    )
+			)
+			```
+		lineageTag: e3a4e2c2-473d-4055-90ee-fa51e350bbec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAnteriorVerta = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Anterior]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA VERTA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 3
+			    )
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: d3bc5bc0-5640-40c3-b9e1-6086f3872312
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure TotalEntradasVerta = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Entradas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA VERTA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 3
+			    )
+			)
+			```
+		lineageTag: 2150b7ad-459b-49e7-a04e-d71e3aaafc3a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaidasVerta = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saídas]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        CONTAINSSTRING('Saldo Bancos'[NOME_BANCO], "BANCO ALFA VERTA") &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 3
+			    )
+			)
+			```
+		lineageTag: 452b3eee-6558-4491-8c8a-3d8f5c863e2c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalSaldoAtualApliMova = ```
+			
+			CALCULATE(
+			    SUM('Saldo Bancos'[Saldo Atual]),
+			    FILTER(
+			        'Saldo Bancos', 
+			        'Saldo Bancos'[NOME_BANCO] = "APLICAÇÃO BANCO ALFA MOVA" &&
+			        VALUE('Saldo Bancos'[IDEMPRESA]) = 2
+			    )
+			)
+			```
+		lineageTag: e1cd7b1a-cb06-43b0-951e-1d181c36f44f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IDEMPRESA
+		dataType: double
+		lineageTag: 457ffa21-0896-43b7-be3f-5ecf44d6e0b0
+		summarizeBy: sum
+		sourceColumn: IDEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: ddab62e7-f343-436f-ae38-7092ed49df90
+		summarizeBy: none
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f6e5ebd-c2ee-4581-a95a-d9bf988d2b98
+		summarizeBy: sum
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Saldo Anterior'
+		dataType: double
+		lineageTag: 9526d7fc-3fe2-4b0a-a063-157b2e423a4d
+		summarizeBy: sum
+		sourceColumn: Saldo Anterior
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Entradas
+		dataType: double
+		lineageTag: f71f25ae-a239-4e81-aa54-fd8bf6e5b634
+		summarizeBy: sum
+		sourceColumn: Entradas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Saídas
+		dataType: double
+		lineageTag: 2e7d54a4-417b-4212-bd4f-2448aa58c3f9
+		summarizeBy: sum
+		sourceColumn: Saídas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Saldo Atual'
+		dataType: double
+		lineageTag: 7673906f-7bbc-47b1-ba1b-21a0329b6d44
+		summarizeBy: sum
+		sourceColumn: Saldo Atual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NOME_BANCO
+		dataType: string
+		lineageTag: 55b68b93-0199-483f-bd33-50d87264343f
+		summarizeBy: none
+		sourceColumn: NOME_BANCO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês' = ```
+			SWITCH([Mes], 
+			    1, "Jan", 
+			    2, "Fev", 
+			    3, "Mar", 
+			    4, "Abr", 
+			    5, "Mai", 
+			    6, "Jun", 
+			    7, "Jul", 
+			    8, "Ago", 
+			    9, "Set", 
+			    10, "Out", 
+			    11, "Nov", 
+			    12, "Dez"
+			)
+			```
+		lineageTag: 51d7e692-c28c-4a38-846d-90f49059d3ad
+		summarizeBy: none
+		sortByColumn: MES
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Saldo Bancos' = m
+		mode: import
+		source =
+				let
+				    Fonte = CarregarCsv("Saldo Bancos", {{"IDEMPRESA", type number}, {"ANO", Int64.Type}, {"MES", Int64.Type}, {"Saldo Anterior", type number}, {"Entradas", type number}, {"Saídas", type number}, {"Saldo Atual", type number}, {"NOME_BANCO", type text}})
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+

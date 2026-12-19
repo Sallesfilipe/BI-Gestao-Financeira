@@ -1,0 +1,268 @@
+table 'Medidas Lucro'
+	lineageTag: 1bd70e50-10d7-43bf-ad96-9295fac29711
+
+	measure 'Breakeven Formatado' =
+			
+			IF(
+			    ABS([Breakeven]) >= 1000000,
+			    FORMAT(ABS([Breakeven]) / 1000000, "0.00") & "Mi",
+			    IF(
+			        ABS([Breakeven]) >= 1000,
+			        FORMAT(ABS([Breakeven]) / 1000, "0.00") & "Mil",
+			        FORMAT(ABS([Breakeven]), "#,0")
+			    )
+			)
+		lineageTag: 1e7093a7-76ab-4535-bfce-1f01d74665ee
+
+	measure 'ROI Formatado' =
+			
+			IF(
+			    [ROI] >= 0,
+			    FORMAT([ROI], "0.00%"),
+			    FORMAT(ABS([ROI]), "0.00%")
+			)
+		lineageTag: 36c0eb8c-f333-4d62-be1d-adff706759c2
+
+	measure 'Margem Liquida Formatada' =
+			
+			IF(
+			    [Margem Liquida] >= 0,
+			    FORMAT([Margem Liquida], "0.00%"),
+			    FORMAT(ABS([Margem Liquida]), "0.00%")
+			)
+		lineageTag: ae66ffb3-8888-4029-9be7-de9170f358e0
+
+	measure 'Margem Bruta Formatada' =
+			
+			IF(
+			    [Margem Bruta] >= 0,
+			    FORMAT([Margem Bruta], "0.00%"),
+			    FORMAT(ABS([Margem Bruta]), "0.00%")
+			)
+		lineageTag: c281229b-23f1-4739-935e-6073e780b50c
+
+	measure 'Lucro Bruto' = [TotalContasReceber] - [TotalCustoVariavel]
+		lineageTag: abb1f492-3248-4a1a-b1e3-4d16645fed57
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Breakeven = ([TotalContasReceber] - [SomaContasPagar])
+		lineageTag: a32a78ea-5524-4536-a6ba-fd7a51548b22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lucro Bruto Formatado' =
+			
+			IF(
+			    ABS([Lucro Bruto]) >= 1000000,
+			    FORMAT(ABS([Lucro Bruto]) / 1000000, "0.00") & "Mi",
+			    IF(
+			        ABS([Lucro Bruto]) >= 1000,
+			        FORMAT(ABS([Lucro Bruto]) / 1000, "0.00") & "Mil",
+			        FORMAT(ABS([Lucro Bruto]), "#,0")
+			    )
+			)
+		lineageTag: 506dffd4-a386-4088-ba4e-85c255cdd582
+
+	measure 'Lucro Líquido' = [TotalContasReceber] - [Total_Custos]
+		lineageTag: 47a24920-20f5-4f06-beb9-3e08347c30f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lucro Líquido Formatado' =
+			
+			IF(
+			    ABS([Lucro Líquido]) >= 1000000,
+			    FORMAT(ABS([Lucro Líquido]) / 1000000, "0.00") & "Mi",
+			    IF(
+			        ABS([Lucro Líquido]) >= 1000,
+			        FORMAT(ABS([Lucro Líquido]) / 1000, "0.00") & "Mil",
+			        FORMAT(ABS([Lucro Líquido]), "#,0")
+			    )
+			)
+		lineageTag: 8c1cae49-86dd-47f9-8b93-4ad35af2b12c
+
+	measure LucroLiquido2 =
+			
+			CALCULATE(
+			    'Contas_Receber'[TotalContasReceber] - 'Contas_Pagar'[SomaContasPagar]
+			)
+		lineageTag: 9b8c8a4a-df6d-4b0a-8368-8822cdfe3b6a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margem Bruta' =
+			
+			DIVIDE([Lucro Bruto], [TotalContasReceber], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9b133533-9997-43b0-9aab-b22a162f2a09
+
+	measure 'Margem Liquida' =
+			
+			DIVIDE([Lucro Líquido], [TotalContasReceber], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 81a31b60-b8f8-40e1-959c-2d24589cb38c
+
+	measure ROIInvertido = ```
+			IF([ROI] < 0, [ROI] * -1, [ROI])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ce1de9c0-63d6-459d-8312-f834528e83a0
+
+	measure ROI = DIVIDE([PreROI], [SaidasAcumuladas])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ced9d4cb-20d1-41e8-aa18-5adcd60201bd
+
+	measure PreROI = [ReceitaAcumulada] - [SaidasAcumuladas]
+		lineageTag: f4e1d410-6bb3-4815-a9e6-e0a83dba93eb
+
+	measure LucroLiquidoMova = [TotalAtualReceitasMova] - [TotalAtualCustosMova]
+		lineageTag: e0a81574-0f0f-4af2-9f14-b6061461b8e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LucroBrutoMova = [TotalAtualReceitasMova] - [TotalAtualCustosVariavelMova]
+		lineageTag: 71112c3c-6544-4d43-92f9-69edab8684bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MargemLiquidaMova =
+			
+			DIVIDE([LucroLiquidoMova], [TotalAtualReceitasMova], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c0ad86d7-127a-4f93-99d7-2177eaeaa514
+
+	measure MargemBrutaMova =
+			
+			DIVIDE([LucroBrutoMova], [TotalAtualReceitasMova], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 436f1d5c-efac-49b5-9c6a-d03eb857c6cf
+
+	measure PreROIMova = [ReceitaAcumuladaMova] - [SaidasAcumuladasMova]
+		lineageTag: 02396a3e-64ec-4765-98df-41ea915f3871
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ROIMova = DIVIDE([PreROIMova], [SaidasAcumuladasMova])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5135fb3f-1eac-4415-8a64-4512fd0bf158
+
+	measure BreakevenMova = ([TotalAtualReceitasMova] - [SaidasTotaisMova])
+		lineageTag: a62a9d44-79d3-46a6-9f8a-eb5ac2978e76
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TotalAtualCustosVariavelMova =
+			
+			CALCULATE(
+			    SUM('Contas_Pagar'[VALOR]),
+			    FILTER(
+			        'Contas_Pagar',
+			        DATE(
+			            'Contas_Pagar'[Ano Vencimento],
+			            'Contas_Pagar'[Mês Vencimento],
+			            'Contas_Pagar'[Dia Vencimento]
+			        ) <= TODAY() &&
+			        'Contas_Pagar'[Baixado] = 0 &&
+			        'Contas_Pagar'[IDEMPRESA] = 2 &&
+			        (
+			            CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIAVEL") ||
+			            CONTAINSSTRING('Contas_Pagar'[Tipo], "CUSTO VARIÁVEL")
+			        )
+			    )
+			)
+		lineageTag: 5e2fd614-963e-462c-bfcb-0998ab7f4e01
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LucroLiquidoAtual = [TotalAtualReceitas] - [TotalAtualCustos]
+		lineageTag: c64191fa-36f1-4699-a177-7e163fcd1f62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MargemLiquidaAtual =
+			
+			DIVIDE([LucroLiquidoAtual], [TotalAtualReceitas], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b92bc7a2-0f24-4ae2-82a4-42b4aea9656f
+
+	measure LucroBrutoAtual = [TotalAtualReceitas] - [TotalAtualCustoVariavel]
+		lineageTag: 049135db-fad5-4cd1-bae1-2fe5d9166a6c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MargemBrutaAtual =
+			
+			DIVIDE([LucroBrutoAtual], [TotalAtualReceitas], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7c67fd82-7e97-4e1c-90fa-f291967eb19d
+
+	measure LucroLiquidoAtualFormatado = [TotalAtualReceitas] - [TotalAtualCustos]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: f5016edd-0b0a-43ed-8b2f-15c43e376b70
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure LucroBrutoAtualFormatado = [TotalAtualReceitas] - [TotalAtualCustoVariavel]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 8021ea5d-1014-4288-987f-530fc9fe50e6
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure PreROIAtual = [ReceitaAcumuladaAtual] - [SaidasAcumuladasAtuais]
+		lineageTag: 2fca614a-fb1e-4ad0-a2ee-193cf2f9446f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ROIAtual = DIVIDE([PreROIAtual], [SaidasAcumuladasAtuais])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6e372447-2eaf-40e3-96c7-3e457c961961
+
+	measure BreakevenAtual = ([TotalAtualReceitas] - [SaidasTotaisAtual])
+		lineageTag: 1aa6ab0a-752c-4c8f-9208-4a6f342ef0bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure BreakevenAtualFormatado = ([TotalAtualReceitas] - [SaidasTotaisAtual])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 2a62ad66-7976-42d1-bbc7-c06d0a501ba6
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure BreakevenFormatado = ([TotalContasReceber] - [SomaContasPagar])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 8a5aacde-6e2b-4551-86a7-a768f942d5c4
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure LucroLiquidoFormatado = [TotalContasReceber] - [Total_Custos]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: d4c2fd09-7df7-4da4-8631-154590dda440
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure LucroBrutoFormatado = [TotalContasReceber] - [TotalCustoVariavel]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 0e8d9790-d628-44d4-9a9b-2d73c9911f94
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 20961ffb-e5cb-4d76-a1c5-499e2f9d7506
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Medidas Lucro' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = f2331fd7ea384260b88442a5bd2e4eaa
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

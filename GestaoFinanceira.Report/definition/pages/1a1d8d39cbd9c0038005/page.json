@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "1a1d8d39cbd9c0038005",
+  "displayName": "Detalhamento Fopag",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "100D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "2eddb9ed9a2e4c08c035",
+      "target": "3f416dc8a05bcec1b0c7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2eddb9ed9a2e4c08c035",
+      "target": "5ce8fe45b8aac856be15",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2eddb9ed9a2e4c08c035",
+      "target": "52e14d5d0d26810d3e5b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2eddb9ed9a2e4c08c035",
+      "target": "e46cb2ee209397aac72c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3f416dc8a05bcec1b0c7",
+      "target": "2eddb9ed9a2e4c08c035",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3f416dc8a05bcec1b0c7",
+      "target": "52e14d5d0d26810d3e5b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3f416dc8a05bcec1b0c7",
+      "target": "e46cb2ee209397aac72c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3f416dc8a05bcec1b0c7",
+      "target": "5ce8fe45b8aac856be15",
+      "type": "NoFilter"
+    }
+  ]
+}

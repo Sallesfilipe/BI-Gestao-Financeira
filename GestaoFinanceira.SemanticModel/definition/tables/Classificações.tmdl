@@ -1,0 +1,41 @@
+table Classificações
+	lineageTag: 2bb3ed3a-8264-474e-abcd-edddd9a6da19
+
+	column IDEMPRESA
+		dataType: double
+		lineageTag: da830624-68f1-4d77-82fd-00270f3c72f4
+		summarizeBy: sum
+		sourceColumn: IDEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DESCRICAO
+		dataType: string
+		lineageTag: 753bb90f-a160-42f1-96d1-2ac67bd0b7cd
+		summarizeBy: none
+		sourceColumn: DESCRICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDCLASSIFICACAO
+		dataType: double
+		lineageTag: 7805bb15-0c0a-4dae-b1b9-7975f00c1a5e
+		summarizeBy: none
+		sourceColumn: IDCLASSIFICACAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Classificações = m
+		mode: import
+		source =
+				let
+				    Fonte = CarregarCsv("Classificações", {{"IDCLASSIFICACAO", type number}, {"IDEMPRESA", type number}, {"DESCRICAO", type text}})
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+

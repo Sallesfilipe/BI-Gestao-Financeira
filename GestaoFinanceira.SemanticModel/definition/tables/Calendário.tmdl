@@ -1,0 +1,99 @@
+table Calendário
+	lineageTag: 518197ed-9620-45b7-9909-ba1d84dc2ad7
+
+	column Date
+		formatString: General Date
+		lineageTag: e474f385-6226-4d30-af26-0eb9a999a790
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 29350dc9-6229-45f8-8601-eccb71b038f3
+			defaultHierarchy: LocalDateTable_f0b3a77a-b6df-4955-82a0-62da0ed47e24.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: 54f34893-3887-4c8c-99d4-de279150b2a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		formatString: 0
+		lineageTag: 487a0e55-3374-458c-89eb-575832c600e9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mês]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Mês'
+		lineageTag: fb9df10a-621f-4d27-b0ab-3355cb49a522
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nome do Mês]
+		sortByColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 5d8efbc8-a8a8-4fd7-9587-1960d300f2a6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana do Ano'
+		formatString: 0
+		lineageTag: c0f461df-4712-4b78-8719-6d6b89f02fd5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Semana do Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		formatString: 0
+		lineageTag: 80ff1940-f9e7-4efa-8580-dd92422c3035
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia da Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nome do Dia'
+		lineageTag: 7cfd3951-f4b6-44bc-8dd1-0196116bae89
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Nome do Dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendário = calculated
+		mode: import
+		source = ```
+				
+				VAR DataInicial = DATE(2023, 1, 1)  -- Ajuste a data inicial conforme necessário
+				VAR DataFinal = DATE(2030, 12, 31)  -- Ajuste a data final conforme necessário
+				RETURN 
+				ADDCOLUMNS(
+				    CALENDAR(DataInicial, DataFinal),
+				    "Ano", YEAR([Date]),
+				    "Mês", MONTH([Date]),
+				    "Nome do Mês", UPPER(LEFT(FORMAT([Date], "MMM"), 1)) & MID(FORMAT([Date], "MMM"), 2, LEN(FORMAT([Date], "MMM")) - 1),
+				    "Trimestre", "T" & FORMAT([Date], "Q"),
+				    "Semana do Ano", WEEKNUM([Date]),
+				    "Dia da Semana", WEEKDAY([Date]),
+				    "Nome do Dia", FORMAT([Date], "DDDD")
+				)
+				```
+
+	annotation PBI_Id = a5666c0c8f3c49bab73937ff42802cc4
+

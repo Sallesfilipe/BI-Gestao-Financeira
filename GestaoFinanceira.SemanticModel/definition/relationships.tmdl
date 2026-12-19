@@ -1,0 +1,71 @@
+relationship 13788e1e-e499-4c55-8d78-158093424b98
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Contas_Pagar.EMISSAO
+	toColumn: LocalDateTable_da88e271-60fe-4393-821f-3c253a2863d1.Date
+
+relationship AutoDetected_ee0a02d6-27ee-416a-b3cd-a81048f3b640
+	fromColumn: Contas_Pagar.IDCLASSIFICACAO
+	toColumn: Classificações.IDCLASSIFICACAO
+
+relationship 0bb7817c-7e96-4838-b37d-058087576f02
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Contas_Receber.EMISSAO
+	toColumn: LocalDateTable_700d83be-fdb7-43c6-89b4-eae4d253f5c6.Date
+
+relationship AutoDetected_e8a67d22-8415-4645-97c7-48443b75d365
+	fromColumn: Contas_Receber.DESCRICAO
+	toColumn: Classificações.DESCRICAO
+
+relationship 47d9e09d-d4a0-ae54-0587-f37d2df3db31
+	fromColumn: Contas_Receber.IDEMPRESA
+	toColumn: Empresas.IDEMPRESA
+
+relationship 2ed06ba3-bb86-de50-9dd3-e90cb5d299fb
+	fromColumn: Contas_Pagar.IDEMPRESA
+	toColumn: Empresas.IDEMPRESA
+
+relationship 8a250319-e355-8db9-781d-31e7af0d838d
+	fromColumn: Movimento_Banco.IDEMPRESA
+	toColumn: Empresas.IDEMPRESA
+
+relationship 3a33351f-d90b-4213-8919-399cdae3979c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Contas_Receber_Pagamentos.EMISSAO
+	toColumn: LocalDateTable_f6aa0294-3be8-4a47-af22-32ec08d30400.Date
+
+relationship AutoDetected_323cab81-554f-4be6-b826-2a302f0089f8
+	fromColumn: Contas_Receber_Pagamentos.DESCRICAO
+	toColumn: Classificações.DESCRICAO
+
+relationship a4324bf1-c225-4123-b2c4-a4d0a333b9ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Contas_Receber_Pagamentos.'data baixa'
+	toColumn: LocalDateTable_dfa95946-1194-4e68-b42c-df58087b8ea5.Date
+
+relationship 29350dc9-6229-45f8-8601-eccb71b038f3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendário.Date
+	toColumn: LocalDateTable_f0b3a77a-b6df-4955-82a0-62da0ed47e24.Date
+
+relationship 79391a8b-6105-a4eb-4e80-a5c90c114369
+	fromColumn: Contas_Receber.VENCIMENTO
+	toColumn: Calendário.Date
+
+relationship f53aff0e-c0c1-1962-34c8-668f8abaa2a9
+	fromColumn: Contas_Pagar.VENCIMENTO
+	toColumn: Calendário.Date
+
+relationship 61c1fe64-0eb6-2f8d-67e6-57703f1a7763
+	fromColumn: Movimento_Banco.Data
+	toColumn: Calendário.Date
+
+relationship 182908c9-1594-a13b-60ef-c99fa254830d
+	fromColumn: Contas_Receber_Pagamentos.VENCIMENTO
+	toColumn: Calendário.Date
+
+relationship 647d02de-3eaf-bd01-8d5c-a969bbc7f8a3
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Saldo Bancos'.ANO
+	toColumn: Calendário.Ano
+

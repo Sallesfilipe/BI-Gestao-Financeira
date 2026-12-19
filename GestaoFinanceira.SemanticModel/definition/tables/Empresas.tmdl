@@ -1,0 +1,30 @@
+table Empresas
+	lineageTag: 80c323b7-301d-4171-99cf-fc8ddae49876
+
+	column IDEMPRESA
+		dataType: string
+		lineageTag: 3417257b-a09b-4a52-9b99-6fd1675db324
+		summarizeBy: none
+		sourceColumn: IDEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Empresa
+		dataType: string
+		lineageTag: 8e902143-5c78-44d0-a91b-7f234d47ca2a
+		summarizeBy: none
+		sourceColumn: Empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Empresas = m
+		mode: import
+		source =
+				let
+				    Fonte = CarregarCsv("Empresas", {{"IDEMPRESA", type number}, {"Empresa", type text}}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"IDEMPRESA", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

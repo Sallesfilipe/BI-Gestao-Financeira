@@ -1,0 +1,186 @@
+table Contas_Pagar
+	lineageTag: 335fc2ad-39c9-42be-86f9-aea2b0b5737f
+
+	measure SomaContasPagar = SUM(Contas_Pagar[VALOR])
+		lineageTag: 2dd1eb7f-5270-430c-81b6-d078277420aa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IDEMPRESA
+		dataType: double
+		lineageTag: c81d7c19-1c91-46b3-a45a-e363e88833c3
+		summarizeBy: none
+		sourceColumn: IDEMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EMISSAO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 734fc184-c395-4bab-9f8e-11b89b9f2d64
+		summarizeBy: none
+		sourceColumn: EMISSAO
+
+		variation Variation
+			isDefault
+			relationship: 13788e1e-e499-4c55-8d78-158093424b98
+			defaultHierarchy: LocalDateTable_da88e271-60fe-4393-821f-3c253a2863d1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		lineageTag: a5c44624-41dd-4d64-a084-9dad37856381
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VENCIMENTO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 08ccf1ad-a412-4bc9-b8dc-f1cd562a0fe9
+		summarizeBy: none
+		sourceColumn: VENCIMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDFORNECEDOR
+		dataType: string
+		lineageTag: 2af7c7e5-6164-4a24-a937-fec6a37b1914
+		summarizeBy: none
+		sourceColumn: IDFORNECEDOR
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDCLASSIFICACAO
+		dataType: string
+		lineageTag: e98f4815-aa55-4cc0-8c20-893060ce0888
+		summarizeBy: none
+		sourceColumn: IDCLASSIFICACAO
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCUMENTO
+		dataType: string
+		lineageTag: 8adfcb58-14dd-401c-a1e3-f42bbbf56ff2
+		summarizeBy: none
+		sourceColumn: DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANCELADA
+		dataType: string
+		lineageTag: 08a9f574-5eb5-4b34-a029-4eb8be3cb4b1
+		summarizeBy: none
+		sourceColumn: CANCELADA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Emissao'
+		dataType: int64
+		formatString: 0
+		lineageTag: 58fe6816-a38e-46d0-bed7-52555b804079
+		summarizeBy: sum
+		sourceColumn: Dia Emissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Emissao'
+		dataType: int64
+		formatString: 0
+		lineageTag: 45f03f7e-e873-41ad-b177-fbd850e47488
+		summarizeBy: sum
+		sourceColumn: Mês Emissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Emissao'
+		dataType: int64
+		formatString: 0
+		lineageTag: cdd55ab7-deb7-4f1a-91a8-cf002a55d0e1
+		summarizeBy: sum
+		sourceColumn: Ano Emissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Vencimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: ca42e7f7-fa00-4ba3-8e0f-535fd83a3d17
+		summarizeBy: sum
+		sourceColumn: Dia Vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Vencimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c60d63c-1d15-4f4c-b6ac-ad975f516558
+		summarizeBy: sum
+		sourceColumn: Mês Vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Vencimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bea1271-cb16-49b3-81fa-f54ef2b1c55f
+		summarizeBy: sum
+		sourceColumn: Ano Vencimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 03572bb9-c49e-4a9f-8bb1-87e75269de61
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baixado
+		dataType: int64
+		formatString: 0
+		lineageTag: 730ab44a-e708-489f-a7b1-04c37b583df1
+		summarizeBy: sum
+		sourceColumn: Baixado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baixas
+		dataType: string
+		lineageTag: dca083f3-165f-43e7-b3be-177fe61bcfd7
+		summarizeBy: none
+		sourceColumn: Baixas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Contas_Pagar = m
+		mode: import
+		source =
+				let
+				    Fonte = CarregarCsv("Contas_Pagar", {{"IDEMPRESA", type number}, {"EMISSAO", type datetime}, {"VALOR", type number}, {"VENCIMENTO", type datetime}, {"IDFORNECEDOR", type text}, {"IDCLASSIFICACAO", type text}, {"DOCUMENTO", type text}, {"CANCELADA", type text}, {"Tipo", type text}, {"Baixado", type number}}),
+				    #"Dia Inserido" = Table.AddColumn(Fonte, "Dia Emissao", each Date.Day([EMISSAO]), Int64.Type),
+				    #"Mês Inserido" = Table.AddColumn(#"Dia Inserido", "Mês Emissao", each Date.Month([EMISSAO]), Int64.Type),
+				    #"Ano Inserido" = Table.AddColumn(#"Mês Inserido", "Ano Emissao", each Date.Year([EMISSAO]), Int64.Type),
+				    #"Dia Inserido1" = Table.AddColumn(#"Ano Inserido", "Dia Vencimento", each Date.Day([VENCIMENTO]), Int64.Type),
+				    #"Mês Inserido1" = Table.AddColumn(#"Dia Inserido1", "Mês Vencimento", each Date.Month([VENCIMENTO]), Int64.Type),
+				    #"Ano Inserido1" = Table.AddColumn(#"Mês Inserido1", "Ano Vencimento", each Date.Year([VENCIMENTO]), Int64.Type),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Ano Inserido1",{{"Baixado", Int64.Type}}),
+				    #"Coluna Condicional Adicionada" = Table.AddColumn(#"Tipo Alterado", "Baixas", each if [Baixado] = 0 then "Pago" else "A Pagar")
+				in
+				    #"Coluna Condicional Adicionada"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+
