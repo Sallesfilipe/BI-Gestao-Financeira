@@ -92,6 +92,10 @@ dados/                           base fictícia (CSV)
 scripts/gerar_dados.py           gerador da base
 ```
 
+## Apresentação
+
+[📢 Veja a apresentação do projeto no LinkedIn](https://lnkd.in/p/dwD6MHky)
+
 ## Licença
 
 MIT
